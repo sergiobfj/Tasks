@@ -1,0 +1,42 @@
+{% extends "base.html"%}
+
+{% block page_title %}
+    Lista de Tarefas
+{% endblock page_title %}
+
+{% block content %}
+        <h1>Lista de Tarefas</h1>
+        <table class="table">
+        {% if task_list %}
+            <thead>
+                <tr>
+                <th scope="col">#</th>
+                <th scope="col">Título</th>
+                <th scope="col">Criado em</th>
+                <th scope="col">Data de Entrega</th>
+                <th scope="col">Finalizado em</th>
+                <th scope="col">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for task in task_list %}
+                <tr>
+                <th scope="row">{{ task.pk }}</th>
+                <td>{{ task.title }}</td>
+                <td>{{ task.create_task }}</td>
+                <td>{{ task.dead_line }}</td>
+                <td>{{ task.finished_task | default:"-"}}</td>
+                <td>
+                    <a href="{% url 'task_complete' pk=task.pk %}" class="btn btn-primary btn-sm {% if task.finished_task %} disabled {% endif %}">Concluir</a>
+                    <a href="{% url "task_update" pk=task.pk%}" class="btn btn-secondary btn-sm {% if task.finished_task %} disabled {% endif %}">Atualizar</a>
+                    <a href="{% url "task_delete" pk=task.pk %}" class="btn btn-danger btn-sm">Excluir</a>
+                </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+            </table>
+            {% else %}
+                <p>Sem tarefas</p>
+    {% endif %}
+    <a href="{% url 'task_create' %}" class="btn btn-primary">Nova Tarefa</a>
+{% endblock content %}
